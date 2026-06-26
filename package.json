@@ -1,0 +1,10 @@
+{
+  "name": "ai-trubowarp-code",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "chat": "node chat.js",
+    "chat:full": "CHAT_MODE=full node chat.js"
+  }
+}
