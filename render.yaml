@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ai-trubowarp-code
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: OLLAMA_URL
+        value: http://127.0.0.1:11434

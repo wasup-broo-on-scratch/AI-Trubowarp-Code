@@ -103,14 +103,57 @@
           <p>Install Ollama, pull your preferred models, and run <code>npm run chat</code> or <code>npm run chat:full</code>.</p>
         </article>
         <article class="card">
-          <h3>Hosting note</h3>
-          <p>This site is easy to publish publicly, but the actual model chat still needs a backend or local Ollama runtime.</p>
+          <h3>Hosted mode</h3>
+          <p>Run <code>npm start</code> to launch the public API and serve this page from a server with Ollama access.</p>
         </article>
       </section>
 
+      <section class="hero" style="margin-top: 2rem;">
+        <h2>Try the hosted demo</h2>
+        <p>Send a prompt to the local API and receive a TurboWarp-friendly response.</p>
+        <form id="prompt-form">
+          <textarea id="prompt" rows="4" style="width: 100%; max-width: 100%; border-radius: 12px; padding: 0.9rem; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: white;">make a sprite move with arrow keys</textarea>
+          <div class="actions">
+            <button class="button" type="submit">Generate code</button>
+          </div>
+        </form>
+        <pre id="result" style="white-space: pre-wrap; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 12px; margin-top: 1rem; min-height: 4rem;"></pre>
+      </section>
+
       <footer>
-        Hosted from the GitHub repository and ready for GitHub Pages.
+        This page is ready to be served from a long-running host with Ollama available.
       </footer>
     </main>
+
+    <script>
+      const form = document.getElementById('prompt-form');
+      const promptInput = document.getElementById('prompt');
+      const resultBox = document.getElementById('result');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const prompt = promptInput.value.trim();
+        if (!prompt) return;
+
+        resultBox.textContent = 'Generating...';
+
+        try {
+          const response = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt, fastMode: false })
+          });
+
+          const data = await response.json();
+          if (!response.ok) {
+            throw new Error(data.error || 'Request failed');
+          }
+
+          resultBox.textContent = data.result?.code || 'No output returned.';
+        } catch (error) {
+          resultBox.textContent = `Error: ${error.message}`;
+        }
+      });
+    </script>
   </body>
 </html>

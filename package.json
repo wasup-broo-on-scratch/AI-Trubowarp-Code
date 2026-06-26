@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test",
     "chat": "node chat.js",
-    "chat:full": "CHAT_MODE=full node chat.js"
+    "chat:full": "CHAT_MODE=full node chat.js",
+    "start": "node server.js"
   }
 }
