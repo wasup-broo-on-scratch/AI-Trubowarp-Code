@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI TurboWarp Coder</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07131f;
+        --panel: #101d2c;
+        --text: #f5f7fb;
+        --muted: #9eb2c6;
+        --accent: #5ad3ff;
+        --accent-2: #7b8cff;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, var(--bg), #0f2438);
+        color: var(--text);
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 5rem;
+      }
+      .hero {
+        background: rgba(16, 29, 44, 0.9);
+        border: 1px solid rgba(90, 211, 255, 0.2);
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin: 0 0 0.75rem;
+      }
+      p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      a.button {
+        display: inline-block;
+        padding: 0.85rem 1.15rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+        color: white;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      }
+      .card-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        margin-top: 2rem;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 1.2rem;
+      }
+      code {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 0.15rem 0.4rem;
+        border-radius: 6px;
+      }
+      footer {
+        margin-top: 3rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <h1>AI TurboWarp Coder</h1>
+        <p>
+          A local Ollama-powered scaffold for generating TurboWarp-style code from natural language.
+          This project is designed to help you prototype Scratch-style logic with a multi-model workflow.
+        </p>
+        <div class="actions">
+          <a class="button" href="https://github.com/wasup-broo-on-scratch/AI-Trubowarp-Code">View repository</a>
+          <a class="button" href="https://github.com/wasup-broo-on-scratch/AI-Trubowarp-Code#readme">Read the guide</a>
+        </div>
+      </section>
+
+      <section class="card-grid">
+        <article class="card">
+          <h3>What it does</h3>
+          <p>It routes prompts through local models, drafts code, critiques the draft, and returns a stronger final answer.</p>
+        </article>
+        <article class="card">
+          <h3>How to run locally</h3>
+          <p>Install Ollama, pull your preferred models, and run <code>npm run chat</code> or <code>npm run chat:full</code>.</p>
+        </article>
+        <article class="card">
+          <h3>Hosting note</h3>
+          <p>This site is easy to publish publicly, but the actual model chat still needs a backend or local Ollama runtime.</p>
+        </article>
+      </section>
+
+      <footer>
+        Hosted from the GitHub repository and ready for GitHub Pages.
+      </footer>
+    </main>
+  </body>
+</html>
